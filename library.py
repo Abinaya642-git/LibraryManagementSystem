@@ -7,7 +7,7 @@ class Library:
 
     def add_book(self, book_name):
         self.books.append(book_name)
-        print(book_name, "added to library")
+        print(book_name, "added to library-Edited in master")
 
     def show_books(self):
         print("\nAvailable Books in Library:")
