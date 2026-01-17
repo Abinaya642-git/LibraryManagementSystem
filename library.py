@@ -49,8 +49,20 @@ library.add_book("Python Programming")
 
 library.show_books()
 
-library.issue_book("Agile Development", "Divyasri")
+library.issue_book("Agile Development", "Abinaya")
 library.show_issued_books()
 
 library.return_book("Agile Development")
 library.show_books()
+class Student:
+    def __init__(self, name, reg_no):
+        self.name = name
+        self.reg_no = reg_no
+
+    def display_student(self):
+        print("Student Name:", self.name)
+        print("Register Number:", self.reg_no)
+
+
+student1 = Student("Abinaya", "23MIS0642")
+student1.display_student()
