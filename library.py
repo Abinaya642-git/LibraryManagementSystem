@@ -1,3 +1,5 @@
+# Library Management System
+
 class Library:
     def __init__(self):
         self.books = []
@@ -15,13 +17,16 @@ class Library:
             for book in self.books:
                 print("-", book)
 
+    def total_books(self):
+        print("Total books in library:", len(self.books))
+
     def issue_book(self, book_name, student_name):
         if book_name in self.books:
             self.books.remove(book_name)
             self.issued_books[book_name] = student_name
             print(book_name, "issued to", student_name)
         else:
-            print(book_name, "is not available")
+            print("Book not available")
 
     def return_book(self, book_name):
         if book_name in self.issued_books:
@@ -40,7 +45,27 @@ class Library:
                 print(book, "issued to", student)
 
 
-# Main Execution
+class Student:
+    def __init__(self, name, reg_no):
+        self.name = name
+        self.reg_no = reg_no
+
+    def display_student(self):
+        print("\nStudent Details")
+        print("Name:", self.name)
+        print("Register Number:", self.reg_no)
+
+
+# -------- CASE STUDY 3: LOGIN FEATURE --------
+def login(username, password):
+    if username == "admin" and password == "admin123":
+        print("\nLogin successful")
+    else:
+        print("\nInvalid credentials")
+
+
+# ---------------- MAIN EXECUTION ----------------
+
 library = Library()
 
 library.add_book("Agile Development")
@@ -48,21 +73,17 @@ library.add_book("DevOps Basics")
 library.add_book("Python Programming")
 
 library.show_books()
+library.total_books()
 
-library.issue_book("Agile Development", "Abinaya")
+student1 = Student("Divyasri", "23MIS0174")
+student1.display_student()
+
+library.issue_book("Agile Development", "Divyasri")
 library.show_issued_books()
 
 library.return_book("Agile Development")
 library.show_books()
-class Student:
-    def __init__(self, name, reg_no):
-        self.name = name
-        self.reg_no = reg_no
 
-    def display_student(self):
-        print("Student Name:", self.name)
-        print("Register Number:", self.reg_no)
+# Login feature execution
+login("admin", "admin123")
 
-
-student1 = Student("Abinaya", "23MIS0642")
-student1.display_student()
